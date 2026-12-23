@@ -1,1 +1,125 @@
-/* You can add global styles to this file, and also import other style files */
+/* Design system global — EventHub (CSS pur, sans librairie UI externe) */
+
+:root {
+  --couleur-primaire: #1e3a5f;
+  --couleur-primaire-hover: #152c49;
+  --couleur-accent: #c81e45;
+  --couleur-accent-hover: #a51637;
+
+  --couleur-fond: #f5f7fa;
+  --couleur-surface: #ffffff;
+  --couleur-bordure: #dce3ec;
+
+  --couleur-texte: #1a2433;
+  --couleur-texte-secondaire: #526175;
+  --couleur-texte-discret: #7d8b9e;
+
+  --couleur-succes: #15803d;
+  --couleur-succes-fond: #dcfce7;
+  --couleur-alerte: #b45309;
+  --couleur-alerte-fond: #fef3c7;
+  --couleur-danger: #b91c1c;
+  --couleur-danger-fond: #fee2e2;
+
+  --rayon-sm: 6px;
+  --rayon-md: 10px;
+  --rayon-lg: 14px;
+  --ombre-carte: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --ombre-carte-hover: 0 8px 20px rgba(15, 23, 42, 0.1);
+  --largeur-max: 1140px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Boutons réutilisables */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--rayon-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primaire {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+.btn-primaire:hover:not(:disabled) {
+  background-color: var(--couleur-primaire-hover);
+}
+
+.btn-accent {
+  background-color: var(--couleur-accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--couleur-accent-hover);
+}
+
+.btn-secondaire {
+  background-color: var(--couleur-surface);
+  border-color: var(--couleur-bordure);
+  color: var(--couleur-texte);
+}
+
+.btn-secondaire:hover:not(:disabled) {
+  background-color: var(--couleur-fond);
+}
+
+.btn-danger {
+  background-color: var(--couleur-danger-fond);
+  color: var(--couleur-danger);
+  border-color: #fecaca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fecaca;
+}
