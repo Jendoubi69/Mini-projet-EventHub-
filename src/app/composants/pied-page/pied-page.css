@@ -1,0 +1,31 @@
+.pied-page {
+  background-color: var(--couleur-surface);
+  border-top: 1px solid var(--couleur-bordure);
+  padding: 1.4rem 0;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.88rem;
+}
+
+.pied-page-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pied-page-marque,
+.pied-page-meta {
+  margin: 0;
+}
+
+.pied-page-marque strong {
+  color: var(--couleur-primaire);
+}
+
+@media (max-width: 640px) {
+  .pied-page-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,48 @@
+<header class="en-tete">
+  <div class="conteneur en-tete-contenu">
+    <a class="marque" routerLink="/evenements">
+      <span class="marque-icone" aria-hidden="true">EH</span>
+      <span class="marque-nom">EventHub</span>
+    </a>
+
+    <nav class="navigation" aria-label="Navigation principale">
+      <a
+        routerLink="/evenements"
+        routerLinkActive="actif"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-lien"
+      >
+        Événements
+      </a>
+
+      <a routerLink="/mes-reservations" routerLinkActive="actif" class="nav-lien">
+        Mes réservations
+        <span class="compteur" aria-label="Nombre de réservations">
+          {{ reservations.nombreMesReservations() }}
+        </span>
+      </a>
+
+      @if (session.estOrganisateur()) {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="actif" class="nav-lien nav-orga">
+          + Nouvel événement
+        </a>
+      }
+    </nav>
+
+    <div class="zone-session">
+      @if (session.utilisateur(); as utilisateur) {
+        <div class="utilisateur-info">
+          <span class="utilisateur-nom">{{ utilisateur.nom }}</span>
+          <span class="utilisateur-role">{{ utilisateur.role }}</span>
+        </div>
+        <button type="button" class="btn btn-secondaire btn-deconnexion" (click)="deconnecter()">
+          Déconnexion
+        </button>
+      } @else {
+        <a routerLink="/connexion" routerLinkActive="actif" class="btn btn-accent">
+          Connexion
+        </a>
+      }
+    </div>
+  </div>
+</header>

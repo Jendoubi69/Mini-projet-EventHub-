@@ -1,0 +1,36 @@
+.introuvable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.introuvable-carte {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-lg);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.code-erreur {
+  margin: 0 0 0.25rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--couleur-accent);
+}
+
+.introuvable-carte h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  color: var(--couleur-primaire);
+}
+
+.message {
+  margin: 0 0 1.5rem;
+  color: var(--couleur-texte-secondaire);
+}

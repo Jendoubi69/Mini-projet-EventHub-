@@ -1,0 +1,14 @@
+.application {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenu-principal {
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+
+.pied-page-placeholder {
+  min-height: 64px;
+}
