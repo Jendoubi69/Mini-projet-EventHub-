@@ -1,0 +1,57 @@
+<article
+  class="carte"
+  [class.passe]="estPasse()"
+  [routerLink]="['/evenements', evenement().id]"
+>
+  <div class="carte-entete">
+    <app-badge-categorie [categorie]="evenement().categorie" />
+
+    <div class="carte-etiquettes">
+      @if (estPasse()) {
+        <span class="etiquette etiquette-termine">Terminé</span>
+      }
+      <span
+        class="etiquette"
+        [class.etiquette-gratuit]="evenement().gratuit"
+        [class.etiquette-payant]="!evenement().gratuit"
+      >
+        {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="carte-corps">
+    <h2 class="carte-titre">{{ evenement().titre }}</h2>
+    <p class="carte-club">{{ evenement().club }}</p>
+
+    <ul class="carte-infos">
+      <li>
+        <span class="info-label">Date :</span>
+        <span>{{ evenement().date | date : 'EEE d MMM y, HH:mm' }}</span>
+      </li>
+      <li>
+        <span class="info-label">Lieu :</span>
+        <span>{{ evenement().lieu }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="carte-pied">
+    <span
+      class="statut-places"
+      [class.complet]="placesRestantes() === 0"
+      [class.critique]="placesRestantes() > 0 && placesRestantes() < 5"
+    >
+      {{ placesRestantes() | etatPlaces }}
+    </span>
+
+    <button
+      type="button"
+      class="btn-favori"
+      [class.favori-actif]="estFavori()"
+      (click)="onBasculerFavori($event)"
+    >
+      {{ estFavori() ? '★ Dans les favoris' : '☆ Ajouter aux favoris' }}
+    </button>
+  </div>
+</article>

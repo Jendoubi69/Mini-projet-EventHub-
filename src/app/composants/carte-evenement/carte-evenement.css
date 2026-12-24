@@ -1,0 +1,147 @@
+.carte {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-md);
+  padding: 1.25rem;
+  box-shadow: var(--ombre-carte);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.carte:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-carte-hover);
+  border-color: #bcc8d8;
+}
+
+.carte.passe {
+  opacity: 0.68;
+  filter: grayscale(0.45);
+  background-color: #f1f4f8;
+}
+
+.carte-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.carte-etiquettes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.etiquette {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--rayon-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.etiquette-gratuit {
+  background-color: var(--couleur-succes-fond);
+  color: var(--couleur-succes);
+}
+
+.etiquette-payant {
+  background-color: var(--couleur-alerte-fond);
+  color: var(--couleur-alerte);
+}
+
+.etiquette-termine {
+  background-color: #e2e8f0;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.carte-corps {
+  flex: 1;
+}
+
+.carte-titre {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--couleur-primaire);
+}
+
+.carte-club {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-accent);
+}
+
+.carte-infos {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.info-label {
+  font-weight: 600;
+  color: var(--couleur-texte);
+  margin-right: 0.3rem;
+}
+
+.carte-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--couleur-bordure);
+  flex-wrap: wrap;
+}
+
+.statut-places {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--couleur-succes);
+}
+
+.statut-places.critique {
+  color: var(--couleur-alerte);
+}
+
+.statut-places.complet {
+  color: var(--couleur-danger);
+}
+
+.btn-favori {
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--couleur-bordure);
+  background-color: var(--couleur-surface);
+  color: var(--couleur-texte);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-favori:hover {
+  border-color: var(--couleur-primaire);
+  color: var(--couleur-primaire);
+}
+
+.btn-favori.favori-actif {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}

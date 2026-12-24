@@ -1,0 +1,107 @@
+.bandeau-titre {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.bandeau-titre h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.85rem;
+  color: var(--couleur-primaire);
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.compteur-favoris {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  background-color: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  color: #92400e;
+  font-size: 0.92rem;
+}
+
+.compteur-favoris .etoile {
+  font-size: 1.05rem;
+}
+
+.barre-filtres {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-md);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.champ-filtre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.champ-filtre label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+.champ-filtre input,
+.champ-filtre select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-sm);
+  background-color: #ffffff;
+  color: var(--couleur-texte);
+  font-size: 0.94rem;
+}
+
+.champ-filtre input:focus,
+.champ-filtre select:focus {
+  outline: 2px solid rgba(30, 58, 95, 0.2);
+  border-color: var(--couleur-primaire);
+}
+
+.grille-evenements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.etat-vide {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--couleur-surface);
+  border: 1px dashed var(--couleur-bordure);
+  border-radius: var(--rayon-md);
+}
+
+.etat-vide-message {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--couleur-texte-secondaire);
+}
+
+@media (max-width: 768px) {
+  .barre-filtres {
+    grid-template-columns: 1fr;
+  }
+
+  .grille-evenements {
+    grid-template-columns: 1fr;
+  }
+}

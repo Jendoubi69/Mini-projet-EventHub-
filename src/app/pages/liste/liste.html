@@ -1,0 +1,70 @@
+<section class="page-liste">
+  <div class="bandeau-titre">
+    <div>
+      <h1>Événements des clubs</h1>
+      <p class="sous-titre">
+        Consultez, filtrez et réservez vos places aux activités étudiantes de l'ISET Radès.
+      </p>
+    </div>
+
+    <div class="compteur-favoris" aria-live="polite">
+      <span class="etoile" aria-hidden="true">★</span>
+      <span>Favoris : <strong>{{ favoris().length }}</strong></span>
+    </div>
+  </div>
+
+  <div class="barre-filtres">
+    <div class="champ-filtre champ-recherche">
+      <label for="recherche">Rechercher (titre ou club)</label>
+      <input
+        id="recherche"
+        type="search"
+        [(ngModel)]="recherche"
+        placeholder="Ex. Arduino, Club Informatique..."
+      />
+    </div>
+
+    <div class="champ-filtre">
+      <label for="categorie">Catégorie</label>
+      <select id="categorie" [(ngModel)]="categorieSelectionnee">
+        <option value="toutes">Toutes</option>
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </div>
+
+    <div class="champ-filtre">
+      <label for="tri">Trier par</label>
+      <select id="tri" [(ngModel)]="critereTri">
+        <option value="date-asc">Date (plus proche)</option>
+        <option value="date-desc">Date (plus éloignée)</option>
+        <option value="places-desc">Places restantes (décroissant)</option>
+        <option value="places-asc">Places restantes (croissant)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grille-evenements">
+    @for (
+      evenement of evenements()
+        | filtreEvenements : recherche : categorieSelectionnee
+        | triEvenements : critereTri;
+      track evenement.id
+    ) {
+      <app-carte-evenement
+        [evenement]="evenement"
+        [estFavori]="estFavori(evenement.id)"
+        (basculerFavori)="gererFavori($event)"
+      />
+    } @empty {
+      <div class="etat-vide">
+        <p class="etat-vide-message">Aucun événement ne correspond à votre recherche</p>
+        <button type="button" class="btn btn-secondaire" (click)="reinitialiserFiltres()">
+          Réinitialiser les filtres
+        </button>
+      </div>
+    }
+  </div>
+</section>
