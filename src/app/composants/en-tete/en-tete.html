@@ -23,6 +23,9 @@
       </a>
 
       @if (session.estOrganisateur()) {
+        <a routerLink="/organisateur/tableau-bord" routerLinkActive="actif" class="nav-lien">
+          Tableau de bord
+        </a>
         <a routerLink="/organisateur/nouveau" routerLinkActive="actif" class="nav-lien nav-orga">
           + Nouvel événement
         </a>

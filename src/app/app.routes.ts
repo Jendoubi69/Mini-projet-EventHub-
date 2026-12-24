@@ -33,11 +33,25 @@ export const routes: Routes = [
     title: 'Mes réservations | EventHub',
   },
   {
+    path: 'organisateur/tableau-bord',
+    canActivate: [authGuard, organisateurGuard],
+    loadComponent: () =>
+      import('./pages/tableau-bord/tableau-bord').then((m) => m.TableauBord),
+    title: 'Tableau de bord organisateur | EventHub',
+  },
+  {
     path: 'organisateur/nouveau',
     canActivate: [authGuard, organisateurGuard],
     loadComponent: () =>
       import('./pages/nouvel-evenement/nouvel-evenement').then((m) => m.NouvelEvenement),
     title: 'Nouvel événement | EventHub',
+  },
+  {
+    path: 'organisateur/modifier/:id',
+    canActivate: [authGuard, organisateurGuard],
+    loadComponent: () =>
+      import('./pages/nouvel-evenement/nouvel-evenement').then((m) => m.NouvelEvenement),
+    title: "Modifier l'événement | EventHub",
   },
   {
     path: 'connexion',

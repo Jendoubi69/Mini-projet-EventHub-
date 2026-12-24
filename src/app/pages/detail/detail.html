@@ -74,22 +74,61 @@
       </section>
 
       <footer class="detail-actions">
-        @if (dejaInscrit()) {
-          <div class="bandeau-inscrit">
-            <span>✓ Vous êtes déjà inscrit</span>
-            <a routerLink="/mes-reservations" class="lien-reservations">Voir mes réservations</a>
+        <div class="actions-participant">
+          @if (dejaInscrit()) {
+            <div class="bandeau-inscrit">
+              <span>✓ Vous êtes déjà inscrit</span>
+              <a routerLink="/mes-reservations" class="lien-reservations">Voir mes réservations</a>
+            </div>
+          } @else if (!estComplet() && !estPasse()) {
+            <a [routerLink]="['/evenements', ev.id, 'reserver']" class="btn btn-accent btn-reserver">
+              Réserver
+            </a>
+          } @else if (estPasse()) {
+            <p class="message-indisponible">
+              Les inscriptions sont closes : cet événement est terminé.
+            </p>
+          } @else {
+            <p class="message-indisponible">
+              Toutes les places ont été réservées pour cet événement.
+            </p>
+          }
+        </div>
+
+        @if (session.estOrganisateur()) {
+          <div class="actions-organisateur">
+            @if (confirmationSuppression()) {
+              <span class="texte-confirmation">Supprimer cet événement ?</span>
+              <button type="button" class="btn btn-danger" (click)="confirmerSuppression()">
+                Confirmer
+              </button>
+              <button type="button" class="btn btn-secondaire" (click)="annulerSuppression()">
+                Annuler
+              </button>
+            } @else {
+              <a [routerLink]="['/organisateur/modifier', ev.id]" class="btn btn-secondaire">
+                Modifier
+              </a>
+              <button type="button" class="btn btn-danger" (click)="demanderSuppression()">
+                Supprimer
+              </button>
+            }
           </div>
-        } @else if (!estComplet() && !estPasse()) {
-          <a [routerLink]="['/evenements', ev.id, 'reserver']" class="btn btn-accent btn-reserver">
-            Réserver
-          </a>
-        } @else if (estPasse()) {
-          <p class="message-indisponible">Les inscriptions sont closes : cet événement est terminé.</p>
-        } @else {
-          <p class="message-indisponible">Toutes les places ont été réservées pour cet événement.</p>
         }
       </footer>
     </article>
+
+    @defer (on viewport) {
+      <app-evenements-recommandes [evenementActuel]="ev" />
+    } @placeholder (minimum 250ms) {
+      <div class="recommandes-etat">
+        Préparation des événements recommandés...
+      </div>
+    } @loading (minimum 250ms) {
+      <div class="recommandes-etat">
+        Chargement des événements recommandés...
+      </div>
+    }
   } @else {
     <div class="introuvable-bloc">
       <h1>Événement introuvable</h1>

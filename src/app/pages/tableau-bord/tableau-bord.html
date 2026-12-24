@@ -1,0 +1,136 @@
+<section class="page-tableau-bord">
+  <header class="entete-bord">
+    <div>
+      <h1>Tableau de bord organisateur</h1>
+      <p class="sous-titre">
+        Statistiques temps réel calculées par <code>computed()</code> et gestion rapide des événements.
+      </p>
+    </div>
+    <a routerLink="/organisateur/nouveau" class="btn btn-accent">+ Nouvel événement</a>
+  </header>
+
+  <div class="grille-indicateurs">
+    <article class="indicateur">
+      <span class="indicateur-label">Total événements</span>
+      <strong class="indicateur-valeur">{{ totalEvenements() }}</strong>
+      <span class="indicateur-detail">{{ evenementsAVenir() }} à venir · {{ evenementsComplets() }} complet(s)</span>
+    </article>
+
+    <article class="indicateur">
+      <span class="indicateur-label">Taux de remplissage moyen</span>
+      <strong class="indicateur-valeur">{{ tauxRemplissageMoyen() }}%</strong>
+      <span class="indicateur-detail">{{ totalPlacesReservees() }} / {{ totalCapacite() }} places</span>
+    </article>
+
+    <article class="indicateur indicateur-large">
+      <span class="indicateur-label">Événement le plus demandé</span>
+      @if (evenementPlusDemande(); as top) {
+        <strong class="indicateur-titre">
+          <a [routerLink]="['/evenements', top.id]">{{ top.titre }}</a>
+        </strong>
+        <span class="indicateur-detail">
+          {{ top.club }} · {{ top.placesReservees }} / {{ top.capacite }} places ({{ tauxRemplissage(top) }}%)
+        </span>
+      } @else {
+        <span class="indicateur-detail">Aucun événement</span>
+      }
+    </article>
+  </div>
+
+  <section class="bloc-section">
+    <h2>Répartition par catégorie</h2>
+    <div class="grille-categories">
+      @for (stat of repartitionParCategorie(); track stat.categorie) {
+        <div class="carte-categorie">
+          <div class="cat-entete">
+            <app-badge-categorie [categorie]="stat.categorie" />
+            <span class="cat-nombre">{{ stat.nombre }} événement(s)</span>
+          </div>
+          <div class="barre-fond">
+            <div class="barre-remplie" [style.width.%]="stat.tauxMoyen"></div>
+          </div>
+          <p class="cat-meta">
+            {{ stat.placesReservees }} / {{ stat.capaciteTotale }} places ({{ stat.tauxMoyen }}%)
+          </p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="bloc-section">
+    <h2>Gestion des événements</h2>
+    <div class="table-conteneur">
+      <table class="table-evenements">
+        <thead>
+          <tr>
+            <th>Événement</th>
+            <th>Catégorie</th>
+            <th>Date</th>
+            <th>Remplissage</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ev of evenements(); track ev.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/evenements', ev.id]" class="lien-ev">{{ ev.titre }}</a>
+                <div class="ev-club-mini">{{ ev.club }}</div>
+              </td>
+              <td>
+                <app-badge-categorie [categorie]="ev.categorie" />
+              </td>
+              <td>{{ ev.date | date : 'd MMM y, HH:mm' }}</td>
+              <td>
+                <div class="cellule-remplissage">
+                  <span>{{ ev.placesReservees }}/{{ ev.capacite }} ({{ tauxRemplissage(ev) }}%)</span>
+                  <div class="mini-barre-fond">
+                    <div class="mini-barre-remplie" [style.width.%]="tauxRemplissage(ev)"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="actions-ligne">
+                  @if (suppressionEnCoursId() === ev.id) {
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-petit"
+                      (click)="confirmerSuppression(ev.id)"
+                    >
+                      Confirmer
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondaire btn-petit"
+                      (click)="annulerSuppression()"
+                    >
+                      Annuler
+                    </button>
+                  } @else {
+                    <a
+                      [routerLink]="['/organisateur/modifier', ev.id]"
+                      class="btn btn-secondaire btn-petit"
+                    >
+                      Modifier
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-petit"
+                      (click)="demanderSuppression(ev.id)"
+                    >
+                      Supprimer
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="vide-table">Aucun événement enregistré.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

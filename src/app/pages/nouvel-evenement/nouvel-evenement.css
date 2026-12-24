@@ -130,6 +130,14 @@
   flex-wrap: wrap;
 }
 
+.etat-introuvable {
+  text-align: center;
+}
+
+.etat-introuvable .sous-titre {
+  margin-bottom: 1.25rem;
+}
+
 @media (max-width: 640px) {
   .carte-formulaire {
     padding: 1.35rem;

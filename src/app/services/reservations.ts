@@ -1,7 +1,9 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
+
+const CLE_STORAGE_RESERVATIONS = 'eventhub_reservations';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +12,7 @@ export class Reservations {
   private readonly session = inject(Session);
   private readonly evenementsService = inject(Evenements);
 
-  private readonly _reservations = signal<Reservation[]>([]);
+  private readonly _reservations = signal<Reservation[]>(this.chargerDepuisStorage());
 
   readonly reservations = this._reservations.asReadonly();
 
@@ -23,6 +25,12 @@ export class Reservations {
   });
 
   readonly nombreMesReservations = computed(() => this.mesReservations().length);
+
+  constructor() {
+    effect(() => {
+      this.sauvegarderDansStorage(this._reservations());
+    });
+  }
 
   aDejaReserve(evenementId: number): boolean {
     const utilisateur = this.session.utilisateur();
@@ -92,5 +100,38 @@ export class Reservations {
     this._reservations.update((liste) => liste.filter((r) => r.id !== reservationId));
     this.evenementsService.modifierPlacesReservees(reservation.evenementId, -reservation.nbPlaces);
     return true;
+  }
+
+  supprimerParEvenement(evenementId: number): void {
+    this._reservations.update((liste) => liste.filter((r) => r.evenementId !== evenementId));
+  }
+
+  private chargerDepuisStorage(): Reservation[] {
+    try {
+      const brut = localStorage.getItem(CLE_STORAGE_RESERVATIONS);
+      if (brut) {
+        const parsed = JSON.parse(brut) as Array<
+          Omit<Reservation, 'dateReservation'> & { dateReservation: string }
+        >;
+        if (Array.isArray(parsed)) {
+          return parsed.map((r) => ({
+            ...r,
+            dateReservation: new Date(r.dateReservation),
+          }));
+        }
+      }
+    } catch {
+      // Retombe sur une liste vide en cas d'erreur
+    }
+
+    return [];
+  }
+
+  private sauvegarderDansStorage(reservations: Reservation[]): void {
+    try {
+      localStorage.setItem(CLE_STORAGE_RESERVATIONS, JSON.stringify(reservations));
+    } catch {
+      // Ignore les erreurs de stockage
+    }
   }
 }

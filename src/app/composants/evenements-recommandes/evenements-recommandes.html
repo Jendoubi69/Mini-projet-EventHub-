@@ -1,0 +1,19 @@
+<section class="bloc-recommandes">
+  <h2>Événements recommandés</h2>
+
+  <div class="grille-recommandes">
+    @for (ev of recommandes(); track ev.id) {
+      <a [routerLink]="['/evenements', ev.id]" class="mini-carte">
+        <div class="mini-entete">
+          <app-badge-categorie [categorie]="ev.categorie" />
+          <span class="mini-date">{{ ev.date | date : 'd MMM y' }}</span>
+        </div>
+        <h3>{{ ev.titre }}</h3>
+        <p class="mini-club">{{ ev.club }}</p>
+        <p class="mini-places">{{ placesRestantes(ev) | etatPlaces }}</p>
+      </a>
+    } @empty {
+      <p class="aucun-recommande">Aucun autre événement à venir à recommander pour le moment.</p>
+    }
+  </div>
+</section>
