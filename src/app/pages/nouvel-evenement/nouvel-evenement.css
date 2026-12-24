@@ -1,0 +1,145 @@
+.page-nouvel-evenement {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--couleur-primaire);
+}
+
+.lien-retour:hover {
+  text-decoration: underline;
+}
+
+.carte-formulaire {
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-lg);
+  padding: 2rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.entete-formulaire {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.entete-formulaire h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.7rem;
+  color: var(--couleur-primaire);
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+  font-size: 0.94rem;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.grille-deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.aligner-bas {
+  align-items: center;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-sm);
+  font-size: 0.95rem;
+  background-color: #ffffff;
+  color: var(--couleur-texte);
+}
+
+.champ textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  outline: 2px solid rgba(30, 58, 95, 0.2);
+  border-color: var(--couleur-primaire);
+}
+
+.champ input.ng-invalid.ng-touched,
+.champ textarea.ng-invalid.ng-touched {
+  border-color: var(--couleur-danger);
+}
+
+.champ-case {
+  padding-top: 1.35rem;
+}
+
+.label-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.label-case input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--couleur-primaire);
+}
+
+.erreur-champ {
+  font-size: 0.82rem;
+  color: var(--couleur-danger);
+  font-weight: 500;
+}
+
+.actions-formulaire {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .carte-formulaire {
+    padding: 1.35rem;
+  }
+
+  .grille-deux {
+    grid-template-columns: 1fr;
+  }
+
+  .champ-case {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,140 @@
+<section class="page-nouvel-evenement">
+  <a routerLink="/evenements" class="lien-retour">← Retour à la liste des événements</a>
+
+  <div class="carte-formulaire">
+    <header class="entete-formulaire">
+      <h1>Publier un nouvel événement</h1>
+      <p class="sous-titre">
+        Remplissez les informations ci-dessous pour rendre l'événement visible aux étudiants.
+      </p>
+    </header>
+
+    <form [formGroup]="formulaire" (ngSubmit)="publier()" novalidate class="formulaire">
+      <div class="champ">
+        <label for="titre">Titre (5 à 60 caractères)</label>
+        <input
+          id="titre"
+          type="text"
+          formControlName="titre"
+          placeholder="Ex. Atelier Angular Signals"
+        />
+        @if (formulaire.controls.titre.invalid && formulaire.controls.titre.touched) {
+          <span class="erreur-champ">
+            @if (formulaire.controls.titre.hasError('required')) {
+              Le titre est obligatoire.
+            } @else if (formulaire.controls.titre.hasError('minlength')) {
+              Le titre doit contenir au moins 5 caractères.
+            } @else if (formulaire.controls.titre.hasError('maxlength')) {
+              Le titre ne doit pas dépasser 60 caractères.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="description">Description (20 caractères minimum)</label>
+        <textarea
+          id="description"
+          rows="4"
+          formControlName="description"
+          placeholder="Présentez le programme, le public visé et les informations pratiques..."
+        ></textarea>
+        @if (formulaire.controls.description.invalid && formulaire.controls.description.touched) {
+          <span class="erreur-champ">
+            @if (formulaire.controls.description.hasError('required')) {
+              La description est obligatoire.
+            } @else if (formulaire.controls.description.hasError('minlength')) {
+              La description doit contenir au moins 20 caractères.
+            }
+          </span>
+        }
+      </div>
+
+      <div class="grille-deux">
+        <div class="champ">
+          <label for="categorie">Catégorie</label>
+          <select id="categorie" formControlName="categorie">
+            <option value="atelier">Atelier</option>
+            <option value="conference">Conférence</option>
+            <option value="competition">Compétition</option>
+            <option value="sortie">Sortie</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="club">Club organisateur</label>
+          <input
+            id="club"
+            type="text"
+            formControlName="club"
+            placeholder="Ex. Club Robotique"
+          />
+          @if (formulaire.controls.club.invalid && formulaire.controls.club.touched) {
+            <span class="erreur-champ">Le nom du club est obligatoire.</span>
+          }
+        </div>
+      </div>
+
+      <div class="grille-deux">
+        <div class="champ">
+          <label for="lieu">Lieu</label>
+          <input
+            id="lieu"
+            type="text"
+            formControlName="lieu"
+            placeholder="Ex. Amphithéâtre Principal"
+          />
+          @if (formulaire.controls.lieu.invalid && formulaire.controls.lieu.touched) {
+            <span class="erreur-champ">Le lieu est obligatoire.</span>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="date">Date et heure</label>
+          <input id="date" type="datetime-local" formControlName="date" />
+          @if (formulaire.controls.date.invalid && formulaire.controls.date.touched) {
+            <span class="erreur-champ">
+              @if (formulaire.controls.date.hasError('required')) {
+                La date et l'heure sont obligatoires.
+              } @else if (formulaire.controls.date.hasError('dateFuture')) {
+                La date de l'événement doit être strictement dans le futur.
+              }
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="grille-deux aligner-bas">
+        <div class="champ">
+          <label for="capacite">Capacité (minimum 5 places)</label>
+          <input id="capacite" type="number" formControlName="capacite" min="5" />
+          @if (formulaire.controls.capacite.invalid && formulaire.controls.capacite.touched) {
+            <span class="erreur-champ">
+              @if (formulaire.controls.capacite.hasError('required')) {
+                La capacité est obligatoire.
+              } @else if (formulaire.controls.capacite.hasError('min')) {
+                La capacité doit être d'au moins 5 places.
+              } @else if (formulaire.controls.capacite.hasError('pattern')) {
+                Veuillez saisir un nombre entier.
+              }
+            </span>
+          }
+        </div>
+
+        <div class="champ-case">
+          <label class="label-case">
+            <input type="checkbox" formControlName="gratuit" />
+            <span>Événement gratuit</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions-formulaire">
+        <button type="submit" class="btn btn-accent" [disabled]="formulaire.invalid">
+          Publier
+        </button>
+        <a routerLink="/evenements" class="btn btn-secondaire">Annuler</a>
+      </div>
+    </form>
+  </div>
+</section>

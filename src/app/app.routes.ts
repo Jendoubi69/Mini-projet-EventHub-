@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
+import { organisateurGuard } from './guards/organisateur-guard';
 import { Liste } from './pages/liste/liste';
 
 export const routes: Routes = [
@@ -30,6 +31,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/mes-reservations/mes-reservations').then((m) => m.MesReservations),
     title: 'Mes réservations | EventHub',
+  },
+  {
+    path: 'organisateur/nouveau',
+    canActivate: [authGuard, organisateurGuard],
+    loadComponent: () =>
+      import('./pages/nouvel-evenement/nouvel-evenement').then((m) => m.NouvelEvenement),
+    title: 'Nouvel événement | EventHub',
   },
   {
     path: 'connexion',
