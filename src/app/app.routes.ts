@@ -13,6 +13,11 @@ export const routes: Routes = [
     title: 'Événements | EventHub',
   },
   {
+    path: 'evenements/:id',
+    loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail),
+    title: "Détail de l'événement | EventHub",
+  },
+  {
     path: '**',
     loadComponent: () => import('./pages/introuvable/introuvable').then((m) => m.Introuvable),
     title: '404 – Page introuvable | EventHub',

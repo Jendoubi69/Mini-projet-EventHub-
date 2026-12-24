@@ -1,0 +1,100 @@
+<section class="page-detail">
+  <a routerLink="/evenements" class="lien-retour">← Retour à la liste des événements</a>
+
+  @if (evenement(); as ev) {
+    <article class="detail-carte" [class.passe]="estPasse()">
+      <header class="detail-entete">
+        <div class="detail-badges">
+          <app-badge-categorie [categorie]="ev.categorie" />
+          <span
+            class="etiquette"
+            [class.etiquette-gratuit]="ev.gratuit"
+            [class.etiquette-payant]="!ev.gratuit"
+          >
+            {{ ev.gratuit ? 'Gratuit' : 'Payant' }}
+          </span>
+          @if (estPasse()) {
+            <span class="etiquette etiquette-termine">Terminé</span>
+          }
+        </div>
+
+        <h1>{{ ev.titre }}</h1>
+        <p class="detail-club">Organisé par <strong>{{ ev.club }}</strong></p>
+      </header>
+
+      <div class="detail-infos">
+        <div class="info-bloc">
+          <span class="info-etiquette">Date et heure</span>
+          <span class="info-valeur">{{ ev.date | date : 'EEEE d MMMM y à HH:mm' }}</span>
+        </div>
+
+        <div class="info-bloc">
+          <span class="info-etiquette">Lieu</span>
+          <span class="info-valeur">{{ ev.lieu }}</span>
+        </div>
+
+        <div class="info-bloc">
+          <span class="info-etiquette">Capacité</span>
+          <span class="info-valeur">{{ ev.capacite }} places</span>
+        </div>
+      </div>
+
+      <section class="detail-description">
+        <h2>À propos de cet événement</h2>
+        <p>{{ ev.description }}</p>
+      </section>
+
+      <section class="detail-remplissage">
+        <div class="remplissage-entete">
+          <span class="remplissage-chiffres">
+            {{ ev.placesReservees }} / {{ ev.capacite }} places réservées ({{ tauxRemplissage() }}%)
+          </span>
+          <span
+            class="statut-places"
+            [class.complet]="estComplet()"
+            [class.critique]="!estComplet() && placesRestantes() < 5"
+          >
+            {{ placesRestantes() | etatPlaces }}
+          </span>
+        </div>
+
+        <div
+          class="barre-fond"
+          role="progressbar"
+          [attr.aria-valuenow]="ev.placesReservees"
+          aria-valuemin="0"
+          [attr.aria-valuemax]="ev.capacite"
+        >
+          <div
+            class="barre-remplie"
+            [class.complet]="estComplet()"
+            [style.width.%]="tauxRemplissage()"
+          ></div>
+        </div>
+      </section>
+
+      <footer class="detail-actions">
+        @if (dejaInscrit()) {
+          <div class="bandeau-inscrit">
+            <span>✓ Vous êtes déjà inscrit</span>
+            <a routerLink="/mes-reservations" class="lien-reservations">Voir mes réservations</a>
+          </div>
+        } @else if (!estComplet() && !estPasse()) {
+          <a [routerLink]="['/evenements', ev.id, 'reserver']" class="btn btn-accent btn-reserver">
+            Réserver
+          </a>
+        } @else if (estPasse()) {
+          <p class="message-indisponible">Les inscriptions sont closes : cet événement est terminé.</p>
+        } @else {
+          <p class="message-indisponible">Toutes les places ont été réservées pour cet événement.</p>
+        }
+      </footer>
+    </article>
+  } @else {
+    <div class="introuvable-bloc">
+      <h1>Événement introuvable</h1>
+      <p>Aucun événement ne correspond à l'identifiant demandé.</p>
+      <a routerLink="/evenements" class="btn btn-primaire">Retour à la liste</a>
+    </div>
+  }
+</section>
