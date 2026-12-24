@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth-guard';
 import { Liste } from './pages/liste/liste';
 
 export const routes: Routes = [
@@ -11,6 +12,12 @@ export const routes: Routes = [
     path: 'evenements',
     component: Liste,
     title: 'Événements | EventHub',
+  },
+  {
+    path: 'evenements/:id/reserver',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/reservation/reservation').then((m) => m.Reservation),
+    title: 'Réserver des places | EventHub',
   },
   {
     path: 'evenements/:id',
