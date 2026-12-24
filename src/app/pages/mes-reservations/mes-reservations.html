@@ -1,0 +1,66 @@
+<section class="page-reservations">
+  <header class="entete-page">
+    <h1>Mes réservations</h1>
+    <p class="sous-titre">
+      Retrouvez toutes vos réservations en cours et gérez vos inscriptions.
+    </p>
+  </header>
+
+  <div class="liste-reservations">
+    @for (ligne of lignes(); track ligne.reservation.id) {
+      <article class="ligne-reservation">
+        <div class="reservation-infos">
+          @if (ligne.evenement; as ev) {
+            <h2 class="ev-titre">
+              <a [routerLink]="['/evenements', ev.id]">{{ ev.titre }}</a>
+            </h2>
+            <p class="ev-club">{{ ev.club }} · {{ ev.lieu }}</p>
+            <div class="meta-grille">
+              <span>
+                <strong>Date de l'événement :</strong>
+                {{ ev.date | date : 'EEE d MMM y, HH:mm' }}
+              </span>
+              <span>
+                <strong>Places réservées :</strong>
+                {{ ligne.reservation.nbPlaces }}
+                {{ ligne.reservation.nbPlaces > 1 ? 'places' : 'place' }}
+              </span>
+              <span>
+                <strong>Réservé le :</strong>
+                {{ ligne.reservation.dateReservation | date : 'd MMM y à HH:mm' }}
+              </span>
+            </div>
+          } @else {
+            <h2 class="ev-titre">Événement #{{ ligne.reservation.evenementId }}</h2>
+            <div class="meta-grille">
+              <span>
+                <strong>Places réservées :</strong>
+                {{ ligne.reservation.nbPlaces }}
+              </span>
+              <span>
+                <strong>Réservé le :</strong>
+                {{ ligne.reservation.dateReservation | date : 'd MMM y à HH:mm' }}
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="reservation-actions">
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="annulerReservation(ligne.reservation.id)"
+          >
+            Annuler
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <div class="etat-vide">
+        <h2>Aucune réservation pour le moment</h2>
+        <p>Vous n'avez encore réservé de place à aucun événement.</p>
+        <a routerLink="/evenements" class="btn btn-primaire">Découvrir les événements</a>
+      </div>
+    }
+  </div>
+</section>

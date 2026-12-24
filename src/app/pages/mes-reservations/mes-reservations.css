@@ -1,0 +1,104 @@
+.page-reservations {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.entete-page {
+  margin-bottom: 1.5rem;
+}
+
+.entete-page h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.8rem;
+  color: var(--couleur-primaire);
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--couleur-texte-secondaire);
+}
+
+.liste-reservations {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ligne-reservation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-md);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--ombre-carte);
+}
+
+.reservation-infos {
+  flex: 1;
+}
+
+.ev-titre {
+  margin: 0 0 0.2rem;
+  font-size: 1.12rem;
+  color: var(--couleur-primaire);
+}
+
+.ev-titre a:hover {
+  text-decoration: underline;
+}
+
+.ev-club {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--couleur-accent);
+}
+
+.meta-grille {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.88rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.meta-grille strong {
+  color: var(--couleur-texte);
+}
+
+.reservation-actions {
+  flex-shrink: 0;
+}
+
+.etat-vide {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--couleur-surface);
+  border: 1px dashed var(--couleur-bordure);
+  border-radius: var(--rayon-lg);
+}
+
+.etat-vide h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  color: var(--couleur-primaire);
+}
+
+.etat-vide p {
+  margin: 0 0 1.25rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+@media (max-width: 640px) {
+  .ligne-reservation {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reservation-actions .btn {
+    width: 100%;
+  }
+}
